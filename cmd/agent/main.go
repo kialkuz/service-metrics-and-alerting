@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 
 	"kialkuz/service-metrics-and-alerting/internal/agent"
@@ -11,6 +12,12 @@ import (
 	pkgErrors "kialkuz/service-metrics-and-alerting/pkg/errors"
 
 	"go.uber.org/zap"
+)
+
+var (
+	buildVersion string
+	buildDate    string
+	buildCommit  string
 )
 
 func main() {
@@ -43,12 +50,30 @@ func run() error {
 	services := service.NewMetricsService(config.URL, config.Key)
 	agent := agent.NewMetricsAgent(services, getMetricsConfig(config))
 
+	viewLinkParams()
+
 	err = agent.CollectAndSend(ctx)
 	if err != nil {
 		return err
 	}
 
 	return nil
+}
+
+func viewLinkParams() {
+	noBuildValue := "N/A"
+	if buildVersion == "" {
+		buildVersion = noBuildValue
+	}
+	if buildDate == "" {
+		buildDate = noBuildValue
+	}
+	if buildCommit == "" {
+		buildCommit = noBuildValue
+	}
+	fmt.Printf("Build version=%s\n", buildVersion)
+	fmt.Printf("Build date=%s\n", buildDate)
+	fmt.Printf("Build commit=%s\n", buildCommit)
 }
 
 func getMetricsConfig(config *appConfig.Config) agent.MetricsConfig {

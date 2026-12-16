@@ -23,6 +23,12 @@ import (
 	"go.uber.org/zap"
 )
 
+var (
+	buildVersion string
+	buildDate    string
+	buildCommit  string
+)
+
 func main() {
 	logger, err := zap.NewDevelopment()
 	if err != nil {
@@ -72,5 +78,23 @@ func run(sugarlogger *zap.SugaredLogger) error {
 		sugarlogger,
 	)
 
+	viewLinkParams()
+
 	return startServer.StartWithGracefulShutdown(ctx, newServer, appConfigData.ServerPort)
+}
+
+func viewLinkParams() {
+	noBuildValue := "N/A"
+	if buildVersion == "" {
+		buildVersion = noBuildValue
+	}
+	if buildDate == "" {
+		buildDate = noBuildValue
+	}
+	if buildCommit == "" {
+		buildCommit = noBuildValue
+	}
+	fmt.Printf("Build version=%s\n", buildVersion)
+	fmt.Printf("Build date=%s\n", buildDate)
+	fmt.Printf("Build commit=%s\n", buildCommit)
 }

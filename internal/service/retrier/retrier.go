@@ -47,7 +47,7 @@ func (r RetrierService) WithRetry(
 					return ctx.Err()
 
 				case <-timer.C:
-					err := fn(ctx)
+					err = fn(ctx)
 					if err == nil {
 						return nil
 					}
