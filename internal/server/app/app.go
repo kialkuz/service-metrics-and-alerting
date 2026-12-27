@@ -48,8 +48,6 @@ func NewApp(ctx context.Context, logger *zap.SugaredLogger, cfg *appConfig.Confi
 	}
 
 	if cfg.DB.DatabaseURI != "" {
-		var err error
-
 		pool, err = pgxpool.New(ctx, cfg.DB.DatabaseURI)
 		if err != nil {
 			return nil, err

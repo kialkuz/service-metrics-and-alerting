@@ -26,3 +26,4 @@ vendor/
 
 storage/metrics
 audit_logs
+*.gen.go

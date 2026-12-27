@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 
 	"kialkuz/service-metrics-and-alerting/internal/agent"
@@ -13,7 +14,15 @@ import (
 	"go.uber.org/zap"
 )
 
+var (
+	buildVersion string = "N/A"
+	buildDate    string = "N/A"
+	buildCommit  string = "N/A"
+)
+
 func main() {
+	viewLinkParams()
+
 	logger, err := zap.NewDevelopment()
 	if err != nil {
 		log.Fatal(err)
@@ -49,6 +58,12 @@ func run() error {
 	}
 
 	return nil
+}
+
+func viewLinkParams() {
+	fmt.Printf("Build version=%s\n", buildVersion)
+	fmt.Printf("Build date=%s\n", buildDate)
+	fmt.Printf("Build commit=%s\n", buildCommit)
 }
 
 func getMetricsConfig(config *appConfig.Config) agent.MetricsConfig {

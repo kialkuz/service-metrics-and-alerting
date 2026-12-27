@@ -99,16 +99,18 @@ func (h *MetricsHandler) AddHandler(c *gin.Context) {
 	var metrics model.Metrics
 	metrics.MType = metricType
 	metrics.Name = name
-	switch metricType {
+	switch metrics.MType {
 	case model.Counter:
-		value, err := strconv.ParseInt(newValue, 10, 64)
+		var value int64
+		value, err = strconv.ParseInt(newValue, 10, 64)
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Incorrect value type"})
 			return
 		}
 		metrics.Delta = &value
 	case model.Gauge:
-		value, err := strconv.ParseFloat(newValue, 64)
+		var value float64
+		value, err = strconv.ParseFloat(newValue, 64)
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Incorrect value type"})
 			return

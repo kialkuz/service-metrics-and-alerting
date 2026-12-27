@@ -40,6 +40,7 @@ var StatsFields = []string{
 	"TotalAlloc",
 }
 
+// generate:reset
 type Metrics struct {
 	ID    int      `json:"id"`
 	MType string   `json:"type"`
