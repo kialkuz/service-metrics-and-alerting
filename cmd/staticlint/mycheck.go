@@ -1,9 +1,9 @@
 package main
 
 import (
+	_ "embed"
 	"encoding/json"
-	"os"
-	"path/filepath"
+	"log"
 
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/multichecker"
@@ -13,8 +13,8 @@ import (
 	"honnef.co/go/tools/staticcheck"
 )
 
-// Config — имя файла конфигурации.
-const Config = `config.json`
+//go:embed config.json
+var embeddedConfig []byte
 
 // ConfigData описывает структуру файла конфигурации.
 type ConfigData struct {
@@ -22,17 +22,9 @@ type ConfigData struct {
 }
 
 func main() {
-	appfile, err := os.Executable()
-	if err != nil {
-		panic(err)
-	}
-	data, err := os.ReadFile(filepath.Join(filepath.Dir(appfile), Config))
-	if err != nil {
-		panic(err)
-	}
 	var cfg ConfigData
-	if err = json.Unmarshal(data, &cfg); err != nil {
-		panic(err)
+	if err := json.Unmarshal(embeddedConfig, &cfg); err != nil {
+		log.Fatalf("parse config: %v", err)
 	}
 	mychecks := []*analysis.Analyzer{
 		ExitAnalyzer,

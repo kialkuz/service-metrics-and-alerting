@@ -156,3 +156,7 @@ Dropped 1 node (cum <= 67.24kB)
 Удалось снизить потребление памяти в:
 1. middleware Logging -7786.75kB через инициализацию логгера в main.go
 2. SaveMetricList через очистку времменных данных
+
+Чтобы при запуске клиента и сервера вывести в консоль номер версии, дату и коммит, запускать командой
+go run -ldflags "-X main.buildVersion=v1.0.1 -X 'main.buildDate=$(date +'%Y/%m/%d %H:%M:%S')' -X main.buildCommit=1"  cmd/server/main.go
+go run -ldflags "-X main.buildVersion=v1.0.1 -X 'main.buildDate=$(date +'%Y/%m/%d %H:%M:%S')' -X main.buildCommit=1"  cmd/agent/main.go

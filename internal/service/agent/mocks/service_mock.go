@@ -10,8 +10,8 @@
 package mocks
 
 import (
+	context "context"
 	dto "kialkuz/service-metrics-and-alerting/internal/dto"
-	http "net/http"
 	reflect "reflect"
 
 	gomock "go.uber.org/mock/gomock"
@@ -41,79 +41,155 @@ func (m *MockMetricsAgentService) EXPECT() *MockMetricsAgentServiceMockRecorder 
 	return m.recorder
 }
 
-// CollectMemStats mocks base method.
-func (m *MockMetricsAgentService) CollectMemStats() map[string]float64 {
+// CollectCounter mocks base method.
+func (m *MockMetricsAgentService) CollectCounter() map[string]int64 {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CollectMemStats")
-	ret0, _ := ret[0].(map[string]float64)
+	ret := m.ctrl.Call(m, "CollectCounter")
+	ret0, _ := ret[0].(map[string]int64)
 	return ret0
 }
 
-// CollectMemStats indicates an expected call of CollectMemStats.
-func (mr *MockMetricsAgentServiceMockRecorder) CollectMemStats() *MockMetricsAgentServiceCollectMemStatsCall {
+// CollectCounter indicates an expected call of CollectCounter.
+func (mr *MockMetricsAgentServiceMockRecorder) CollectCounter() *MockMetricsAgentServiceCollectCounterCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CollectMemStats", reflect.TypeOf((*MockMetricsAgentService)(nil).CollectMemStats))
-	return &MockMetricsAgentServiceCollectMemStatsCall{Call: call}
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CollectCounter", reflect.TypeOf((*MockMetricsAgentService)(nil).CollectCounter))
+	return &MockMetricsAgentServiceCollectCounterCall{Call: call}
 }
 
-// MockMetricsAgentServiceCollectMemStatsCall wrap *gomock.Call
-type MockMetricsAgentServiceCollectMemStatsCall struct {
+// MockMetricsAgentServiceCollectCounterCall wrap *gomock.Call
+type MockMetricsAgentServiceCollectCounterCall struct {
 	*gomock.Call
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMetricsAgentServiceCollectMemStatsCall) Return(arg0 map[string]float64) *MockMetricsAgentServiceCollectMemStatsCall {
+func (c *MockMetricsAgentServiceCollectCounterCall) Return(arg0 map[string]int64) *MockMetricsAgentServiceCollectCounterCall {
 	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMetricsAgentServiceCollectMemStatsCall) Do(f func() map[string]float64) *MockMetricsAgentServiceCollectMemStatsCall {
+func (c *MockMetricsAgentServiceCollectCounterCall) Do(f func() map[string]int64) *MockMetricsAgentServiceCollectCounterCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMetricsAgentServiceCollectMemStatsCall) DoAndReturn(f func() map[string]float64) *MockMetricsAgentServiceCollectMemStatsCall {
+func (c *MockMetricsAgentServiceCollectCounterCall) DoAndReturn(f func() map[string]int64) *MockMetricsAgentServiceCollectCounterCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
-// Send mocks base method.
-func (m *MockMetricsAgentService) Send(name string, value dto.Metrics) (*http.Response, error) {
+// CollectGauge mocks base method.
+func (m *MockMetricsAgentService) CollectGauge() (map[string]float64, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "Send", name, value)
-	ret0, _ := ret[0].(*http.Response)
+	ret := m.ctrl.Call(m, "CollectGauge")
+	ret0, _ := ret[0].(map[string]float64)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
-// Send indicates an expected call of Send.
-func (mr *MockMetricsAgentServiceMockRecorder) Send(name, value any) *MockMetricsAgentServiceSendCall {
+// CollectGauge indicates an expected call of CollectGauge.
+func (mr *MockMetricsAgentServiceMockRecorder) CollectGauge() *MockMetricsAgentServiceCollectGaugeCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Send", reflect.TypeOf((*MockMetricsAgentService)(nil).Send), name, value)
-	return &MockMetricsAgentServiceSendCall{Call: call}
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CollectGauge", reflect.TypeOf((*MockMetricsAgentService)(nil).CollectGauge))
+	return &MockMetricsAgentServiceCollectGaugeCall{Call: call}
 }
 
-// MockMetricsAgentServiceSendCall wrap *gomock.Call
-type MockMetricsAgentServiceSendCall struct {
+// MockMetricsAgentServiceCollectGaugeCall wrap *gomock.Call
+type MockMetricsAgentServiceCollectGaugeCall struct {
 	*gomock.Call
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMetricsAgentServiceSendCall) Return(arg0 *http.Response, arg1 error) *MockMetricsAgentServiceSendCall {
+func (c *MockMetricsAgentServiceCollectGaugeCall) Return(arg0 map[string]float64, arg1 error) *MockMetricsAgentServiceCollectGaugeCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMetricsAgentServiceSendCall) Do(f func(string, dto.Metrics) (*http.Response, error)) *MockMetricsAgentServiceSendCall {
+func (c *MockMetricsAgentServiceCollectGaugeCall) Do(f func() (map[string]float64, error)) *MockMetricsAgentServiceCollectGaugeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMetricsAgentServiceSendCall) DoAndReturn(f func(string, dto.Metrics) (*http.Response, error)) *MockMetricsAgentServiceSendCall {
+func (c *MockMetricsAgentServiceCollectGaugeCall) DoAndReturn(f func() (map[string]float64, error)) *MockMetricsAgentServiceCollectGaugeCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// SendListMetrics mocks base method.
+func (m *MockMetricsAgentService) SendListMetrics(ctx context.Context, value []dto.Metrics) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SendListMetrics", ctx, value)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// SendListMetrics indicates an expected call of SendListMetrics.
+func (mr *MockMetricsAgentServiceMockRecorder) SendListMetrics(ctx, value any) *MockMetricsAgentServiceSendListMetricsCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SendListMetrics", reflect.TypeOf((*MockMetricsAgentService)(nil).SendListMetrics), ctx, value)
+	return &MockMetricsAgentServiceSendListMetricsCall{Call: call}
+}
+
+// MockMetricsAgentServiceSendListMetricsCall wrap *gomock.Call
+type MockMetricsAgentServiceSendListMetricsCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockMetricsAgentServiceSendListMetricsCall) Return(arg0 error) *MockMetricsAgentServiceSendListMetricsCall {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockMetricsAgentServiceSendListMetricsCall) Do(f func(context.Context, []dto.Metrics) error) *MockMetricsAgentServiceSendListMetricsCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockMetricsAgentServiceSendListMetricsCall) DoAndReturn(f func(context.Context, []dto.Metrics) error) *MockMetricsAgentServiceSendListMetricsCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// SendSingleMetric mocks base method.
+func (m *MockMetricsAgentService) SendSingleMetric(ctx context.Context, value dto.Metrics) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SendSingleMetric", ctx, value)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// SendSingleMetric indicates an expected call of SendSingleMetric.
+func (mr *MockMetricsAgentServiceMockRecorder) SendSingleMetric(ctx, value any) *MockMetricsAgentServiceSendSingleMetricCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SendSingleMetric", reflect.TypeOf((*MockMetricsAgentService)(nil).SendSingleMetric), ctx, value)
+	return &MockMetricsAgentServiceSendSingleMetricCall{Call: call}
+}
+
+// MockMetricsAgentServiceSendSingleMetricCall wrap *gomock.Call
+type MockMetricsAgentServiceSendSingleMetricCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockMetricsAgentServiceSendSingleMetricCall) Return(arg0 error) *MockMetricsAgentServiceSendSingleMetricCall {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockMetricsAgentServiceSendSingleMetricCall) Do(f func(context.Context, dto.Metrics) error) *MockMetricsAgentServiceSendSingleMetricCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockMetricsAgentServiceSendSingleMetricCall) DoAndReturn(f func(context.Context, dto.Metrics) error) *MockMetricsAgentServiceSendSingleMetricCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

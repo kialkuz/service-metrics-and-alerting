@@ -3,7 +3,6 @@ package main
 import (
 	"go/ast"
 	"go/types"
-	"path/filepath"
 	"strings"
 
 	"golang.org/x/tools/go/analysis"
@@ -26,39 +25,33 @@ func run(pass *analysis.Pass) (any, error) {
 	}
 
 	for _, file := range pass.Files {
-		fname := pass.Fset.Position(file.Pos()).Filename
-		if isGenerated(fname) || strings.HasSuffix(pass.Pkg.Path(), ".test") {
+		if ast.IsGenerated(file) || strings.HasSuffix(pass.Pkg.Path(), ".test") {
 			continue
 		}
 
+		inMain := false
 		ast.Inspect(file, func(node ast.Node) bool {
-			fn, ok := node.(*ast.FuncDecl)
-			if !ok || fn.Name.Name != "main" || fn.Recv != nil {
+			switch n := node.(type) {
+			case *ast.FuncDecl:
+				// помним, где мы: внутри main.main или нет
+				inMain = n.Recv == nil &&
+					n.Name.Name == "main" &&
+					pass.Pkg.Path() == "main"
 				return true
+			case *ast.CallExpr:
+				if !inMain {
+					return true
+				}
+				if sel, ok := n.Fun.(*ast.SelectorExpr); ok &&
+					sel.Sel.Name == "Exit" &&
+					isOsPackage(pass, sel.X) {
+					pass.Reportf(n.Pos(), "запрещён прямой вызов os.Exit в функции main пакета main")
+				}
 			}
-			// внутри main ищем вызовы os.Exit
-			ast.Inspect(fn.Body, func(node ast.Node) bool {
-				call, ok := node.(*ast.CallExpr)
-				if !ok {
-					return true
-				}
-				sel, ok := call.Fun.(*ast.SelectorExpr)
-				if !ok || sel.Sel.Name != "Exit" {
-					return true
-				}
-				if isOsPackage(pass, sel.X) {
-					pass.Reportf(call.Pos(), "запрещён прямой вызов os.Exit в функции main пакета main")
-				}
-				return true
-			})
 			return true
 		})
 	}
 	return nil, nil
-}
-
-func isGenerated(path string) bool {
-	return strings.HasPrefix(filepath.Base(path), "_")
 }
 
 // isOsPackage проверяет, что выражение ссылается на настоящий пакет os,

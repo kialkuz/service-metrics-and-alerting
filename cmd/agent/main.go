@@ -15,12 +15,14 @@ import (
 )
 
 var (
-	buildVersion string
-	buildDate    string
-	buildCommit  string
+	buildVersion string = "N/A"
+	buildDate    string = "N/A"
+	buildCommit  string = "N/A"
 )
 
 func main() {
+	viewLinkParams()
+
 	logger, err := zap.NewDevelopment()
 	if err != nil {
 		log.Fatal(err)
@@ -50,8 +52,6 @@ func run() error {
 	services := service.NewMetricsService(config.URL, config.Key)
 	agent := agent.NewMetricsAgent(services, getMetricsConfig(config))
 
-	viewLinkParams()
-
 	err = agent.CollectAndSend(ctx)
 	if err != nil {
 		return err
@@ -61,16 +61,6 @@ func run() error {
 }
 
 func viewLinkParams() {
-	noBuildValue := "N/A"
-	if buildVersion == "" {
-		buildVersion = noBuildValue
-	}
-	if buildDate == "" {
-		buildDate = noBuildValue
-	}
-	if buildCommit == "" {
-		buildCommit = noBuildValue
-	}
 	fmt.Printf("Build version=%s\n", buildVersion)
 	fmt.Printf("Build date=%s\n", buildDate)
 	fmt.Printf("Build commit=%s\n", buildCommit)

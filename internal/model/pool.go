@@ -1,31 +1,45 @@
 package model
 
+import "sync"
+
 type Resetter interface {
 	Reset()
 }
 
-type Pool[T []Resetter] struct {
-	objects []T
+type Pool[T Resetter] struct {
+	pool sync.Pool
 }
 
-func New[T []Resetter](li []Resetter) *Pool[T] {
-	var p Pool[T]
-
-	return &p
+func New[T Resetter](newFn func() T) *Pool[T] {
+	return &Pool[T]{
+		pool: sync.Pool{
+			New: func() any {
+				if newFn == nil {
+					return nil
+				}
+				return newFn()
+			},
+		},
+	}
 }
 
-func (p *Pool[T]) Get(i int) T {
-	if i < len(p.objects) {
-		return p.objects[i]
+func (p *Pool[T]) Get() T {
+	obj := p.pool.Get()
+
+	if obj == nil {
+		var zero T
+		return zero
 	}
 
-	var empty T
-
-	return empty
+	return obj.(T)
 }
 
-func (p *Pool[T]) Put(o T) int {
-	p.objects = append(p.objects, o)
+func (p *Pool[T]) Put(o T) {
+	buff := p.Get()
 
-	return len(p.objects) - 1
+	// В конце отправляем буфер обратно в пул, чтобы переиспользовать
+	defer p.pool.Put(o)
+
+	// Сбрасываем буфер перед использованием, но выделенная память сохранится
+	buff.Reset()
 }
